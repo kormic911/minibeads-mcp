@@ -13,7 +13,7 @@ The server does no file handling of its own. Every tool runs the `mb` command li
 
 ## Requirements
 
-- Node.js 20 or later
+- Node.js 22 or later
 - `mb` (tested with 0.25.0)
 
 ## Setup
