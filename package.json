@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "verify": "npm run typecheck && npm run coverage && npm run build"
+    "verify": "npm run typecheck && npm run coverage && npm run build",
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -34,5 +35,16 @@
     "@vitest/coverage-v8": "^5.1.2",
     "typescript": "^5.9.0",
     "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "minibeads",
+    "beads",
+    "issue-tracker"
+  ],
+  "homepage": "https://github.com/kormic911/minibeads-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/kormic911/minibeads-mcp/issues"
   }
 }

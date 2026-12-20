@@ -18,17 +18,10 @@ The server does no file handling of its own. Every tool runs the `mb` command li
 
 ## Setup
 
-```sh
-git clone https://github.com/kormic911/minibeads-mcp.git
-cd minibeads-mcp
-npm ci
-npm run build
-```
-
-Then register it with your MCP client. For Claude Code, in a project that has a `.minibeads` folder:
+Register it with your MCP client. For Claude Code, in a project that has a `.minibeads` folder:
 
 ```sh
-claude mcp add minibeads -- node /path/to/minibeads-mcp/dist/cli.js
+claude mcp add minibeads -- npx -y minibeads-mcp
 ```
 
 Or in the project's `.mcp.json`:
@@ -37,13 +30,15 @@ Or in the project's `.mcp.json`:
 {
   "mcpServers": {
     "minibeads": {
-      "command": "node",
-      "args": ["/path/to/minibeads-mcp/dist/cli.js"],
+      "command": "npx",
+      "args": ["-y", "minibeads-mcp"],
       "env": { "MB_PATH": "/path/to/mb" }
     }
   }
 }
 ```
+
+`MB_PATH` is only needed when `mb` isn't on `PATH`.
 
 ## Options
 
@@ -83,6 +78,15 @@ MB_PATH=/path/to/mb npm run verify
 ```
 
 `verify` type-checks, runs the tests with coverage and builds. The tests use the real `mb` against throwaway trackers, and one test runs the built server as its own process over stdio. Coverage must stay at 100% for statements, branches, functions and lines. `src/cli.ts` only connects the process to `main()`; that process test covers it.
+
+## Releasing
+
+Releases are published to npm by `.github/workflows/publish.yml` when a GitHub release is published:
+
+1. Update `version` in `package.json` (for example `npm version minor`) and push.
+2. Publish a GitHub release tagged `v` plus that version, for example `v0.2.0`.
+
+The workflow runs the full verify on Ubuntu and Windows, checks the tag matches `package.json`, and publishes with npm trusted publishing and provenance. No npm token is stored in GitHub.
 
 ## License
 
